@@ -55,11 +55,9 @@ params:
 menu:
   header:
     - name: Music
-      url: https://devutkarsh.com
+      url: https://devutkarsh.s.gy/music
     - name: Articles
       url: "/articles/"
-    - name: Tech
-      url: https://work.devutkarsh.com
   footer:
     - name: © 2021 
       url: 
