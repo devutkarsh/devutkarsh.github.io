@@ -1,0 +1,39 @@
+/* Responsive Neubrutalist Tables */
+
+.article-post table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1.5rem 0;
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    background: var(--bg-surface);
+}
+
+.article-post thead th {
+    background: var(--nb-teal-deep);
+    color: #ffffff;
+    font-family: var(--mono-font-family);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: var(--border-width) solid var(--border-color);
+}
+
+.article-post th,
+.article-post td {
+    text-align: left;
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid var(--border-color);
+}
+
+.article-post tbody tr:nth-child(even) {
+    background-color: var(--bg-surface-alt);
+}
+
+@media screen and (min-width: 768px) {
+    .article-post table {
+        display: table;
+    }
+}

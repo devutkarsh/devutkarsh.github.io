@@ -1,0 +1,46 @@
+/* Neubrutalist Dark Mode - Centered on #282828 */
+@mixin dark-tokens {
+    --color-mode: dark;
+    --bg-page: #282828;
+    --bg-surface: #1d1d1d;
+    --bg-surface-alt: #323232;
+    --ink-primary: #faf7ee;
+    --ink-secondary: #e4dfd2;
+    --ink-muted: #b8b2a5;
+    --border-color: #faf7ee;
+    --shadow-color: #449190;
+    --shadow-hover: #ffca3d;
+    --shadow-accent: #ffca3d;
+
+    --link-color: #ffca3d;
+    --link-hover: #449190;
+
+    --featured-1-bg: #ffca3d;
+    --featured-1-ink: #282828;
+    --featured-1-shadow: #db1f02;
+
+    --featured-2-bg: #2c5e5d;
+    --featured-2-ink: #faf7ee;
+    --featured-2-shadow: #ffca3d;
+
+    --terminal-bg: #1a1a1a;
+    --terminal-header: #2c5e5d;
+    --terminal-header-ink: #faf7ee;
+
+    --blockquote-bg: #1d1d1d;
+    --blockquote-border: #faf7ee;
+    --blockquote-accent: #ffca3d;
+
+    --code-inline-bg: #363636;
+    --code-inline-ink: #ffca3d;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-user-color-scheme]) {
+        @include dark-tokens;
+    }
+}
+
+[data-user-color-scheme='dark'] {
+    @include dark-tokens;
+}

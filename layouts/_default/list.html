@@ -1,0 +1,41 @@
+{{ define "main" }}
+{{ $paginator := .Paginate .Pages }}
+
+<header class="page-hero">
+    <div class="container">
+        <div class="hero-badges">
+            <span class="nb-badge nb-badge--deep">{{ .Kind | upper }}</span>
+            <span class="nb-badge nb-badge--travel">{{ len .Pages }} POSTS</span>
+        </div>
+        <h1>{{ .Title }}</h1>
+        <p class="subtitle">
+            Showing <span class="count">{{ len $paginator.Pages }}</span> of {{ len .Pages }} dispatches.
+        </p>
+    </div>
+</header>
+
+<section class="nb-section">
+    <div class="container">
+        <div class="posts">
+            {{ range $paginator.Pages }}
+                {{ partial "post-card.html" . }}
+            {{ end }}
+        </div>
+
+        {{ if gt $paginator.TotalPages 1 }}
+        <nav class="pagination" aria-label="Pagination">
+            {{ if $paginator.HasPrev }}
+            <div class="prev-page">
+                <a class="nb-btn" href="{{ $paginator.Prev.URL }}">← Previous Page</a>
+            </div>
+            {{ end }}
+            {{ if $paginator.HasNext }}
+            <div class="next-page">
+                <a class="nb-btn nb-btn--primary" href="{{ $paginator.Next.URL }}">Next Page →</a>
+            </div>
+            {{ end }}
+        </nav>
+        {{ end }}
+    </div>
+</section>
+{{ end }}

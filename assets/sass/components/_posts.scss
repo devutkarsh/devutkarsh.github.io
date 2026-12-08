@@ -1,0 +1,116 @@
+/* Post List & Cards */
+
+.posts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+}
+
+.post-card {
+    display: block;
+    background: var(--bg-surface);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    padding: 1rem 1.15rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    min-width: 0;
+
+    &:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--shadow-hover);
+        background: var(--bg-surface-alt);
+
+        .post-arrow {
+            transform: translateX(3px);
+            color: var(--nb-red);
+        }
+    }
+
+    &:active {
+        transform: translate(1px, 1px);
+        box-shadow: 1px 1px 0 var(--shadow-color);
+    }
+}
+
+.post-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: center;
+}
+
+.post-meta-col {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.post-date {
+    font-family: var(--mono-font-family);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    white-space: nowrap;
+}
+
+.post-content-col {
+    min-width: 0;
+
+    h3 {
+        font-family: var(--display-font-family);
+        font-size: 1.12rem;
+        font-weight: 700;
+        line-height: 1.25;
+        margin: 0 0 0.25rem;
+        color: var(--ink-primary);
+    }
+
+    p {
+        margin: 0;
+        font-size: 0.92rem;
+        line-height: 1.45;
+        color: var(--ink-muted);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
+
+.post-right-col {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    font-family: var(--mono-font-family);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+}
+
+.post-arrow {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    transition: transform 0.12s ease, color 0.12s ease;
+}
+
+@media screen and (min-width: 720px) {
+    .post-card {
+        padding: 1.15rem 1.35rem;
+    }
+
+    .post-row {
+        grid-template-columns: 170px minmax(0, 1fr) auto;
+        gap: 1.25rem;
+    }
+
+    .post-content-col h3 {
+        font-size: 1.22rem;
+    }
+
+    .post-right-col {
+        justify-content: flex-end;
+    }
+}

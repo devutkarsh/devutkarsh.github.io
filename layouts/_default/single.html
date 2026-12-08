@@ -1,0 +1,75 @@
+{{ define "main" }}
+<div class="container container-narrow article-wrapper">
+    <div class="article-back">
+        <a class="nb-btn nb-btn--sm" href="{{ "/articles/" | relURL }}">
+            <span aria-hidden="true">←</span>
+            <span>All Dispatches</span>
+        </a>
+    </div>
+
+    <article>
+        <header class="article-header-card">
+            <div class="hero-badges">
+                {{ range (.GetTerms "categories") }}
+                {{- $cat := .LinkTitle | lower -}}
+                {{- $badgeClass := "" -}}
+                {{- if or (eq $cat "tech") (eq $cat "travel") (eq $cat "music") -}}
+                    {{- $badgeClass = printf "nb-badge--%s" $cat -}}
+                {{- end -}}
+                <a class="nb-badge {{ $badgeClass }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+                {{ end }}
+            </div>
+
+            <h1>{{ .Title }}</h1>
+
+            {{ with .Description }}
+            <p class="article-desc">{{ . }}</p>
+            {{ end }}
+
+            <div class="post-meta">
+                {{ $author := .Params.author | default .Site.Params.author }}
+                <span>By {{ $author }}</span>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 02, 2006" }}</time>
+                <span>{{ .ReadingTime }} min read</span>
+            </div>
+
+            {{ with (.GetTerms "tags") }}
+            <div class="article-tags tags">
+                {{ range . }}
+                <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
+                {{ end }}
+            </div>
+            {{ end }}
+        </header>
+
+        <div class="article-post">
+            {{ .Content }}
+            {{ partial "share-buttons.html" . }}
+        </div>
+    </article>
+
+    {{ if .Section }}
+    <nav class="suggested" aria-label="Adjacent Posts">
+        {{ with .PrevInSection }}
+        <a class="suggested-card" rel="prev" href="{{ .RelPermalink }}" title="Previous post (older)">
+            <span>← Previous Dispatch</span>
+            <strong>{{ .Title }}</strong>
+        </a>
+        {{ end }}
+
+        {{ with .NextInSection }}
+        <a class="suggested-card" rel="next" href="{{ .RelPermalink }}" title="Next post (newer)">
+            <span>Next Dispatch →</span>
+            <strong>{{ .Title }}</strong>
+        </a>
+        {{ end }}
+    </nav>
+    {{ end }}
+
+    {{ if or (not (isset .Params "comments")) (eq .Params.comments "true") }}
+    <div class="comments-wrapper">
+        {{ partial "comments/include" . }}
+    </div>
+    {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,234 @@
+{{ define "main" }}
+{{ $allPosts := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
+{{ $projects := where .Site.RegularPages "Section" "projects" }}
+{{ $techPosts := where $allPosts "Params.categories" "intersect" (slice "tech") }}
+{{ $featured := $techPosts | first 2 }}
+{{ $featuredLinks := slice }}
+{{ range $featured }}
+    {{ $featuredLinks = $featuredLinks | append .RelPermalink }}
+{{ end }}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <div class="hero-badges">
+                    <span class="nb-badge nb-badge--music">12+ YRS IN PROD</span>
+                    <span class="nb-badge nb-badge--deep">CLOUD &amp; PLATFORM ARCHITECT</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Engineering <span class="hl-yellow">resilient</span> cloud &amp; AI systems.
+                </h1>
+
+                {{ with .Content }}
+                <div class="hero-bio">
+                    {{ . }}
+                </div>
+                {{ end }}
+
+                <div class="hero-actions">
+                    <a class="nb-btn nb-btn--primary" href="{{ "/articles/" | relURL }}">
+                        <span>Explore All Dispatches</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                    {{ if gt (len $projects) 0 }}
+                    <a class="nb-btn nb-btn--teal" href="#projects">
+                        <span>Open Source</span>
+                        <span aria-hidden="true">↓</span>
+                    </a>
+                    {{ end }}
+                </div>
+
+                <div class="bio-social" aria-label="Social Links">
+                    {{ range $name, $path := $.Param "socialOptions" }}
+                    {{ if (and $path (ne $name "email")) }}
+                    <a class="social-btn" href="{{ $path | safeURL }}" target="_blank" rel="noreferrer" title="{{ $name }}" aria-label="{{ $name }}">
+                        {{ partial (print "svgs/social/" $name ".svg") (dict "width" 20 "height" 20) }}
+                    </a>
+                    {{ end }}
+                    {{ if (and $path (eq $name "email")) }}
+                    <a class="social-btn" href="mailto:{{ $path | safeURL }}" target="_blank" rel="noreferrer" title="{{ $path }}" aria-label="{{ $name }}">
+                        {{ partial (print "svgs/social/" $name ".svg") (dict "width" 20 "height" 20) }}
+                    </a>
+                    {{ end }}
+                    {{ end }}
+                </div>
+            </div>
+
+            <!-- 12+ YRS SENIOR ENGINEER DOSSIER -->
+            <aside class="dossier-card" aria-label="Engineering Profile Summary">
+                <div class="dossier-bar">
+                    <div class="dossier-dots" aria-hidden="true">
+                        <span class="dossier-dot dossier-dot--red"></span>
+                        <span class="dossier-dot dossier-dot--yellow"></span>
+                        <span class="dossier-dot dossier-dot--teal"></span>
+                    </div>
+                    <span class="dossier-cmd">utkarsh@prod:~$ whoami --verbose</span>
+                </div>
+
+                <div class="dossier-body">
+                    <div class="dossier-row">
+                        <span class="dossier-key">EXPERIENCE</span>
+                        <span class="dossier-val">12+ Years Shipping Distributed Production Systems</span>
+                    </div>
+                    <div class="dossier-row">
+                        <span class="dossier-key">CORE STACK</span>
+                        <span class="dossier-val">Kubernetes · AWS / GCP / Azure · Java · Istio</span>
+                    </div>
+                    <div class="dossier-row">
+                        <span class="dossier-key">FOCUS</span>
+                        <span class="dossier-val">Platform Engineering · FinOps · Agentic SRE</span>
+                    </div>
+                    <div class="dossier-row">
+                        <span class="dossier-key">OFF DUTY</span>
+                        <span class="dossier-val">Session Musician · Solo Mountain Traveler</span>
+                    </div>
+                </div>
+
+                <div class="dossier-metrics">
+                    <div class="dossier-metric">
+                        <span class="dossier-metric-num">{{ len $allPosts }}</span>
+                        <span class="dossier-metric-label">Articles</span>
+                    </div>
+                    <div class="dossier-metric">
+                        <span class="dossier-metric-num">{{ len $projects }}</span>
+                        <span class="dossier-metric-label">OSS Repos</span>
+                    </div>
+                    <div class="dossier-metric">
+                        <span class="dossier-metric-num">{{ len .Site.Taxonomies.tags }}</span>
+                        <span class="dossier-metric-label">Topics</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED DISPATCHES -->
+{{ if gt (len $featured) 0 }}
+<section class="nb-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-title-group">
+                <h2><span aria-hidden="true">📌</span> Featured</h2>
+                <span class="section-kicker">Architecture &amp; AI Ops</span>
+            </div>
+        </div>
+
+        <div class="featured-grid">
+            {{ range $idx, $post := $featured }}
+            {{ $cardTheme := cond (eq $idx 0) "featured-card--yellow" "featured-card--teal" }}
+            {{ $primaryTag := "TECH" }}
+            {{ with $post.Params.tags }}
+                {{ $primaryTag = index . 0 | upper }}
+            {{ end }}
+            <a class="featured-card {{ $cardTheme }}" href="{{ $post.RelPermalink }}">
+                <div>
+                    <div class="featured-top">
+                        <span class="featured-pill">{{ $primaryTag }}</span>
+                        <span class="featured-read">{{ $post.ReadingTime }} MIN READ</span>
+                    </div>
+                    <h3 class="featured-title">{{ $post.Title }}</h3>
+                    <p class="featured-desc">{{ $post.Description }}</p>
+                </div>
+                <div class="featured-footer">
+                    <time datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date.Format "Jan 02, 2006" }}</time>
+                    <span>Read dispatch →</span>
+                </div>
+            </a>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}
+
+<!-- LATEST ARTICLES -->
+<section class="nb-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-title-group">
+                <h2>Latest Dispatches</h2>
+                <span class="section-kicker">Tech · Travel · Music</span>
+            </div>
+            <a class="nb-btn nb-btn--sm" href="{{ "/articles/" | relURL }}">
+                <span>View All {{ len $allPosts }}</span>
+                <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        <div class="posts">
+            {{ $shown := 0 }}
+            {{ range $allPosts }}
+                {{ if and (lt $shown 6) (not (in $featuredLinks .RelPermalink)) }}
+                    {{ partial "post-card.html" . }}
+                    {{ $shown = add $shown 1 }}
+                {{ end }}
+            {{ end }}
+        </div>
+    </div>
+</section>
+
+<!-- TOPIC RADAR -->
+{{ if gt (len .Site.Taxonomies.tags) 0 }}
+<section class="nb-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-title-group">
+                <h2><span aria-hidden="true">⚡</span> Systems &amp; Topics Radar</h2>
+                <span class="section-kicker">Browse by Tag</span>
+            </div>
+            <a class="nb-btn nb-btn--sm" href="{{ "/tags/" | relURL }}">All Tags →</a>
+        </div>
+
+        <div class="radar-grid">
+            {{ range (.Site.Taxonomies.tags.ByCount | first 12) }}
+            <a class="radar-pill" href="{{ .Page.RelPermalink }}">
+                <span>#{{ .Page.Title | lower }}</span>
+                <span class="radar-count">{{ .Count }}</span>
+            </a>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}
+
+<!-- OPEN SOURCE PROJECTS -->
+{{ if gt (len $projects) 0 }}
+<section id="projects" class="nb-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-title-group">
+                <h2>Open Source &amp; Builds</h2>
+                <span class="section-kicker">GitHub Repos</span>
+            </div>
+        </div>
+
+        <div class="projects-grid">
+            {{ range $idx, $proj := $projects.ByWeight }}
+            <article class="project-card">
+                <div class="project-card-top">
+                    <span class="project-icon" aria-hidden="true">{{ $proj.Params.icon }}</span>
+                    <span class="project-index">OSS // 0{{ add $idx 1 }}</span>
+                </div>
+                <div class="project-card-body">
+                    <a href="{{ $proj.Params.link }}" target="_blank" rel="noreferrer">
+                        <h3>{{ $proj.Title }}</h3>
+                    </a>
+                    <p class="description">{{ $proj.Params.description }}</p>
+                </div>
+                <div class="project-card-actions">
+                    <a href="{{ $proj.Params.repo }}" class="nb-btn nb-btn--teal nb-btn--sm" target="_blank" rel="noreferrer">
+                        <span>View Source</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}
+
+{{ end }}

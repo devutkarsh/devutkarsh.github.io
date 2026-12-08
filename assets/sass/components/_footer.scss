@@ -1,0 +1,71 @@
+/* Neubrutalist Footer */
+
+.footer {
+    border-top: var(--border-width) solid var(--border-color);
+    background: var(--bg-surface);
+    padding: 2rem 0;
+}
+
+.footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+@media screen and (min-width: 768px) {
+    .footer-inner {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    strong {
+        font-family: var(--display-font-family);
+        font-size: 1.05rem;
+        text-transform: uppercase;
+    }
+
+    span {
+        font-family: var(--mono-font-family);
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+    }
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+
+    a {
+        font-family: var(--mono-font-family);
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 0.4rem 0.75rem;
+        background: var(--bg-page);
+        border: 2px solid var(--border-color);
+        box-shadow: 2px 2px 0 var(--shadow-color);
+        transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+
+        &:hover {
+            background: var(--nb-yellow);
+            color: var(--nb-charcoal);
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--shadow-color);
+        }
+    }
+}
+
+@media print {
+    .footer {
+        display: none;
+    }
+}

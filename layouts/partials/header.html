@@ -1,0 +1,46 @@
+<nav class="navbar" aria-label="Primary Navigation">
+    <div class="container">
+        <div class="navbar-inner">
+            <a class="brand" href="{{ relURL "/" }}">
+                <span class="brand-mark">&gt;_</span>
+                <span>{{ .Site.Title }}</span>
+            </a>
+
+            <div class="navbar-right">
+                <div id="nav-links" class="nav-links">
+                    {{ range .Site.Menus.header }}
+                    <a
+                        class="nav-link"
+                        href="{{ .URL | relURL }}"
+                        {{ if hasPrefix .URL "http" }}target="_blank" rel="noreferrer"{{ end }}
+                        {{ if eq .URL $.RelPermalink }}aria-current="page"{{ end }}
+                    >
+                        <span>{{ .Pre }}{{ .Name }}{{ .Post }}</span>
+                        {{ if hasPrefix .URL "http" }}<span aria-hidden="true">↗</span>{{ end }}
+                    </a>
+                    {{ end }}
+                </div>
+
+                <div class="navbar-controls">
+                    <button id="dark-mode-button" type="button" aria-label="Toggle color theme" title="Toggle dark or light mode">
+                        {{ (resources.Get "icons/light.svg").Content | safeHTML }}
+                        {{ (resources.Get "icons/dark.svg").Content | safeHTML }}
+                        <span class="theme-label theme-label-dark">Dark</span>
+                        <span class="theme-label theme-label-light">Light</span>
+                    </button>
+
+                    <button
+                        id="nav-toggle"
+                        class="nav-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="nav-links"
+                        aria-label="Toggle navigation menu"
+                    >
+                        MENU
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>

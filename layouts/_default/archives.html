@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{ $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
+
+<header class="page-hero">
+    <div class="container">
+        <div class="hero-badges">
+            <span class="nb-badge nb-badge--deep">{{ len $pages }} DISPATCHES</span>
+            <span class="nb-badge nb-badge--travel">ARCHIVE &amp; SEARCH</span>
+        </div>
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.subtitle }}
+        <p class="subtitle">{{ . }}</p>
+        {{ end }}
+    </div>
+</header>
+
+<section class="nb-section">
+    <div class="container">
+        <div class="archive-controls">
+            <div class="filter-container" aria-label="Filter by category">
+                {{ $maxCategoryToShow := $.Site.Params.maxCategoryToShow | default 10 }}
+                {{ range .Site.Taxonomies.categories.TaxonomyArray | first $maxCategoryToShow }}
+                <button class="filter-item" type="button" data-value="{{ .Page.Title }}" data-type="categories">
+                    <span>{{ .Page.Title }}</span>
+                    <sup>{{ .Count }}</sup>
+                </button>
+                {{ end }}
+            </div>
+
+            <label class="sr-only" for="search-query">Search articles</label>
+            <input id="search-query" type="search" placeholder="> grep articles by title, keyword, or tag..." />
+        </div>
+
+        <div id="search-results" aria-live="polite"></div>
+
+        <div id="articles-list">
+            {{ range $pages.GroupByDate "2006" }}
+            <div class="year-group">
+                <h2 class="year-heading">{{ .Key }} · {{ len .Pages }} posts</h2>
+                <div class="posts">
+                    {{ range .Pages }}
+                        {{ partial "post-card.html" . }}
+                    {{ end }}
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+</section>
+
+{{- $opts := dict "minify" hugo.IsProduction -}}
+{{ $search := resources.Get "ts/search.ts" | js.Build $opts | fingerprint }}
+<script defer src="{{ $search.RelPermalink }}"></script>
+{{ end }}

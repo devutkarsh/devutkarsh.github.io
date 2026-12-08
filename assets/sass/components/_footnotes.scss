@@ -1,0 +1,55 @@
+/* Footnotes */
+
+.side {
+    width: 220px;
+    margin: 0 auto;
+    background: var(--bg-surface);
+    border: 2px solid var(--border-color);
+    box-shadow: 3px 3px 0 var(--shadow-color);
+    padding: 0.65rem;
+
+    p {
+        margin: 0;
+        font-size: 0.85rem;
+    }
+}
+
+.side-right {
+    float: right;
+    clear: right;
+    margin-right: calc(-240px - 1.5rem);
+}
+
+.footnotes {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: var(--border-width) solid var(--border-color);
+
+    ol li p {
+        margin: 0;
+    }
+
+    hr {
+        display: none;
+    }
+}
+
+.footnote-ref,
+.footnote-backref,
+.note-ref {
+    cursor: pointer;
+    text-decoration: none !important;
+}
+
+@media (max-width: 1280px) {
+    .side {
+        width: 100%;
+        margin: 1rem 0;
+    }
+
+    .side-right {
+        float: none;
+        clear: both;
+        margin-right: 0;
+    }
+}

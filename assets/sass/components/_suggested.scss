@@ -1,0 +1,63 @@
+/* Previous / Next Suggested Posts */
+
+.suggested {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+@media screen and (min-width: 720px) {
+    .suggested {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+}
+
+.suggested-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem;
+    background: var(--bg-surface);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    min-width: 0;
+
+    span {
+        font-family: var(--mono-font-family);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--nb-teal-deep);
+        margin-bottom: 0.4rem;
+    }
+
+    strong {
+        font-family: var(--display-font-family);
+        font-size: 1.08rem;
+        line-height: 1.3;
+        color: var(--ink-primary);
+    }
+
+    &:hover {
+        background: var(--nb-yellow);
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--shadow-color);
+
+        span,
+        strong {
+            color: var(--nb-charcoal);
+        }
+    }
+}
+
+[data-user-color-scheme="dark"] .suggested-card span {
+    color: var(--nb-yellow);
+}
+
+[data-user-color-scheme="dark"] .suggested-card:hover span {
+    color: var(--nb-charcoal);
+}

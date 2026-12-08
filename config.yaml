@@ -2,7 +2,7 @@ baseurl: "https://blog.devutkarsh.com"
 languageCode: "en-us"
 title: "Dev Utkarsh"
 theme: "hugo-tania"
-paginate: 3
+paginate: 10
 googleAnalytics: "G-NMJNTL3ZZN"
 
 permalinks:
@@ -54,13 +54,27 @@ params:
 
 menu:
   header:
-    - name: Music
-      url: https://devutkarsh.s.gy/music
     - name: Articles
       url: "/articles/"
+      weight: 1
+    - name: Projects
+      url: "/#projects"
+      weight: 2
+    - name: Tags
+      url: "/tags/"
+      weight: 3
+    - name: Music
+      url: https://devutkarsh.s.gy/music
+      weight: 4
   footer:
-    - name: © 2021 
-      url: 
+    - name: Articles
+      url: "/articles/"
+    - name: Tags
+      url: "/tags/"
+    - name: Categories
+      url: "/categories/"
+    - name: RSS
+      url: "/index.xml"
 
 markup:
   highlight:

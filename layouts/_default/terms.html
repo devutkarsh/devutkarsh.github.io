@@ -1,0 +1,25 @@
+{{ define "main" }}
+<header class="page-hero">
+    <div class="container">
+        <div class="hero-badges">
+            <span class="nb-badge nb-badge--deep">TAXONOMY</span>
+            <span class="nb-badge nb-badge--travel">{{ len .Pages }} ITEMS</span>
+        </div>
+        <h1>{{ .Title }}</h1>
+        <p class="subtitle">Browse every topic and category across the archive.</p>
+    </div>
+</header>
+
+<section class="nb-section">
+    <div class="container">
+        <div class="terms">
+            {{ range (index .Site.Taxonomies (.Title | lower)).ByCount }}
+            <a href="{{ .Page.RelPermalink }}">
+                <span>#{{ .Page.Title }}</span>
+                <span class="bg-number">{{ .Count }}</span>
+            </a>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}

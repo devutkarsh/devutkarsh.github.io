@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="container">
+    <section class="error-card">
+        <span class="nb-badge nb-badge--music">HTTP 404</span>
+        <h1>Route Not Found</h1>
+        <p>The dispatch or endpoint you requested doesn't exist or was moved.</p>
+        <div class="hero-actions">
+            <a class="nb-btn nb-btn--primary" href="{{ "/" | relURL }}">← Back Home</a>
+            <a class="nb-btn nb-btn--teal" href="{{ "/articles/" | relURL }}">Browse Articles</a>
+        </div>
+    </section>
+</div>
+{{ end }}

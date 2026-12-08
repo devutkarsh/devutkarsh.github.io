@@ -1,0 +1,257 @@
+/* Neubrutalist Hero & Senior Architect Dossier */
+
+.hero-section {
+    padding: 2.5rem 0 3rem;
+    border-bottom: var(--border-width) solid var(--border-color);
+    background: var(--bg-page);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+}
+
+.hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.hero-title {
+    font-family: var(--display-font-family);
+    font-size: clamp(2.2rem, 5.2vw, 3.85rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.25rem;
+    color: var(--ink-primary);
+}
+
+.hl-yellow {
+    display: inline-block;
+    background: var(--nb-yellow);
+    color: var(--nb-charcoal);
+    padding: 0.02em 0.22em;
+    border: 2.5px solid var(--border-color);
+    box-shadow: 4px 4px 0 var(--shadow-color);
+    transform: rotate(-0.8deg);
+}
+
+.hero-bio {
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    line-height: 1.65;
+    color: var(--ink-secondary);
+    max-width: 60ch;
+    margin-bottom: 1.5rem;
+
+    p {
+        margin: 0 0 0.75rem;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    strong {
+        color: var(--ink-primary);
+        background: linear-gradient(transparent 65%, rgba(68, 145, 144, 0.35) 65%);
+    }
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.bio-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    border: 2.5px solid var(--border-color);
+    box-shadow: 3px 3px 0 var(--shadow-color);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+
+    svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+    }
+
+    &:hover {
+        background: var(--nb-yellow);
+        color: var(--nb-charcoal);
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 var(--shadow-hover);
+    }
+
+    &:active {
+        transform: translate(1px, 1px);
+        box-shadow: 1px 1px 0 var(--shadow-color);
+    }
+}
+
+/* Architect Terminal Dossier Card */
+.dossier-card {
+    background: var(--terminal-bg);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    min-width: 0;
+}
+
+.dossier-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    background: var(--terminal-header);
+    color: var(--terminal-header-ink);
+    border-bottom: var(--border-width) solid var(--border-color);
+    font-family: var(--mono-font-family);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.dossier-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.dossier-dot {
+    width: 11px;
+    height: 11px;
+    border: 2px solid #282828;
+    display: inline-block;
+
+    &--red {
+        background: var(--nb-red);
+    }
+
+    &--yellow {
+        background: var(--nb-yellow);
+    }
+
+    &--teal {
+        background: var(--nb-teal);
+    }
+}
+
+.dossier-cmd {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dossier-body {
+    padding: 1.1rem 1.15rem;
+    display: grid;
+    gap: 0.8rem;
+}
+
+.dossier-row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: baseline;
+    font-size: 0.88rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1.5px dashed var(--border-color);
+
+    &:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+}
+
+.dossier-key {
+    font-family: var(--mono-font-family);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--nb-teal-deep);
+}
+
+[data-user-color-scheme="dark"] .dossier-key {
+    color: var(--nb-yellow);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-user-color-scheme]) .dossier-key {
+        color: var(--nb-yellow);
+    }
+}
+
+.dossier-val {
+    color: var(--ink-primary);
+    font-weight: 600;
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+.dossier-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: var(--border-width) solid var(--border-color);
+    background: var(--bg-surface-alt);
+}
+
+.dossier-metric {
+    padding: 0.8rem 0.5rem;
+    text-align: center;
+    border-right: 2px solid var(--border-color);
+
+    &:last-child {
+        border-right: none;
+    }
+}
+
+.dossier-metric-num {
+    display: block;
+    font-family: var(--display-font-family);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink-primary);
+}
+
+.dossier-metric-label {
+    display: block;
+    font-family: var(--mono-font-family);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-top: 0.25rem;
+}
+
+@media screen and (min-width: 900px) {
+    .hero-section {
+        padding: 3.5rem 0 4rem;
+    }
+
+    .hero-grid {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
+        gap: 2.75rem;
+    }
+}

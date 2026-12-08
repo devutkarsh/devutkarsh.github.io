@@ -1,0 +1,54 @@
+/* Neubrutalist Design Tokens - Light Mode Default */
+:root {
+    --nb-yellow: #ffca3d;
+    --nb-charcoal: #282828;
+    --nb-teal-deep: #2c5e5d;
+    --nb-teal: #449190;
+    --nb-red: #db1f02;
+
+    --color-mode: light;
+    --bg-page: #faf7ee;
+    --bg-surface: #ffffff;
+    --bg-surface-alt: #f1ece0;
+    --ink-primary: #282828;
+    --ink-secondary: #3a3a3a;
+    --ink-muted: #525252;
+    --border-color: #282828;
+    --shadow-color: #282828;
+    --shadow-hover: #2c5e5d;
+    --shadow-accent: #ffca3d;
+
+    --link-color: #2c5e5d;
+    --link-hover: #db1f02;
+
+    --featured-1-bg: #ffca3d;
+    --featured-1-ink: #282828;
+    --featured-1-shadow: #282828;
+
+    --featured-2-bg: #449190;
+    --featured-2-ink: #282828;
+    --featured-2-shadow: #282828;
+
+    --terminal-bg: #ffffff;
+    --terminal-header: #2c5e5d;
+    --terminal-header-ink: #faf7ee;
+
+    --blockquote-bg: #fff6db;
+    --blockquote-border: #282828;
+    --blockquote-accent: #ffca3d;
+
+    --code-inline-bg: #f1ece0;
+    --code-inline-ink: #282828;
+
+    --border-width: 3px;
+    --border-thin: 2px;
+    --shadow-sm: 3px 3px 0 var(--shadow-color);
+    --shadow-md: 5px 5px 0 var(--shadow-color);
+    --shadow-lg: 7px 7px 0 var(--shadow-color);
+
+    /* Font stacks */
+    --display-font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --base-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+    --mono-font-family: "JetBrains Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
+    --article-font-family: var(--base-font-family);
+}
